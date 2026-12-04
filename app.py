@@ -76,6 +76,12 @@ def show_task(task, tasks, today):
             task["completed_on"] = None if completed else today.isoformat()
             save_and_refresh(tasks)
 
+        with st.expander("изменить задачу"):
+            with st.form(f"edit_{task_id}"):
+                title = st.text_input("Название",value=task["title"],max_chars=120)
+                category = left.selectbox("Категория", CATEGORIES)
+                due = right.date_input("Срок (необязательно)", value=None, format="DD.MM.YYYY")    
+
 
 def show_tasks_tab():
     tasks = load_tasks()
