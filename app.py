@@ -79,8 +79,21 @@ def show_task(task, tasks, today):
         with st.expander("изменить задачу"):
             with st.form(f"edit_{task_id}"):
                 title = st.text_input("Название",value=task["title"],max_chars=120)
-                category = left.selectbox("Категория", CATEGORIES)
-                due = right.date_input("Срок (необязательно)", value=None, format="DD.MM.YYYY")    
+                category = left.selectbox("Категория", CATEGORIES,index=CATEGORIES.index(task["category"]))
+                new_due = right.date_input("Срок (необязательно)", value=due, format="DD.MM.YYYY")  
+                edited=st.form_submit_button("cохранить изменения")
+            if edited:
+                if title.strip():
+                    task["title"]=title.strip()
+                    task["category"]=category
+                    task["due"]=new_due.isoformat() if new_due else None
+                    save_and_refresh(tasks)
+                else:
+                    st.warning("введите название")
+            confirm=st.checkbox("потверждаю удаление",key=f"confirm_{task_id}")
+            if st.button("удалить задачу",key=f"delete_{task_id}",disabled=not confirm):
+                save_and_refresh([item for item in tasks if item["id"]!=task_id])
+                
 
 
 def show_tasks_tab():
