@@ -93,7 +93,7 @@ def show_task(task, tasks, today):
             confirm=st.checkbox("потверждаю удаление",key=f"confirm_{task_id}")
             if st.button("удалить задачу",key=f"delete_{task_id}",disabled=not confirm):
                 save_and_refresh([item for item in tasks if item["id"]!=task_id])
-                
+                #ОСтановилься здесь
 
 
 def show_tasks_tab():
