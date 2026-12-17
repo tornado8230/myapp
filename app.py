@@ -9,7 +9,7 @@ import streamlit as st
 
 
 DATA_FILE = Path.home() / ".task_journal" / "tasks.json"
-CATEGORIES = ["Учёба", "Личное", "Проекты", "Другое"]
+CATEGORIES = ["Учёба", "Личное", "Проекты","Спорт", "Другое"]
 
 
 def load_tasks():
