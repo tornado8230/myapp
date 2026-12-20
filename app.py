@@ -105,8 +105,28 @@ def show_tasks_tab():
     if not tasks:
         st.caption("Добавьте первую задачу в форме выше.")
         return
+    left,right =st.columns(2)
+    selected_status=left.selectbox("статус",["Открытые","Просроченные","Выполненные","Все"])
+    selected_category=right.selectbox("категория",[*CATEGORIES,"Все"])
+    visible=[]
+    
+    
     for task in tasks:
-        show_task(task, tasks, today)
+        status=task_status(task,today)
+        if selected_category!="Все"and task["category"]!=selected_category:
+            continue
+        if selected_status=="Открытые"and status=="Выполнено":
+            continue
+        if selected_status=="Просроченные" and status!="Просрочено":
+            continue
+        if selected_status=="Выполненные" and status !="Выполнено":
+            continue
+        visible.append(task)
+        
+    if not visible:
+        st.caption("По этому филтру задачь нет")
+    for task in visible:
+        show_task(task, tasks, today)        
 
 
 st.set_page_config(page_title="Журнал задач", page_icon="📋", layout="centered")
